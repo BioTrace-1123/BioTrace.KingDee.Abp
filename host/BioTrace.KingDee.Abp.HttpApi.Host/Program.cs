@@ -12,6 +12,8 @@ Log.Logger = new LoggerConfiguration()
 
 try
 {
+    DevelopmentEnvLoader.LoadIfDevelopment();
+
     var builder = WebApplication.CreateBuilder(args);
     builder.Host.UseAutofac();
     builder.Host.UseSerilog();

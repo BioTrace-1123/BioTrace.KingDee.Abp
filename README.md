@@ -85,10 +85,17 @@ HTTP 路由前缀：`/api/abp/kingdee/dynamic-form/*`
 
 ## 本地运行 Host
 
+敏感配置（数据库、金蝶账号）通过**环境变量**注入，不要写入 `appsettings.Development.json`。
+
 ```bash
+cp .env.example .env
+# 编辑 .env 填写 ConnectionStrings__Default、KingDee__* 等
+
 docker compose up -d
 dotnet run --project host/BioTrace.KingDee.Abp.HttpApi.Host
 ```
+
+Development 环境下 Host 会自动加载仓库根目录或项目目录下的 `.env`（已 gitignore）；F5 调试同样通过 `.vscode/launch.json` 的 `envFile` 读取。已设置的环境变量优先于 `.env` 文件。
 
 - Swagger：`https://localhost:44390/swagger`
 - 演示账户：`admin` / `1q2w3E*`（`Abp.KingDee.Admin`）
