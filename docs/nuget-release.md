@@ -76,8 +76,29 @@ dotnet build BioTrace.KingDee.Abp.slnx -c Release
 
 发布目标：
 
-1. **GitHub Packages**（默认，使用 `GITHUB_TOKEN`）
-2. **nuget.org**（需在仓库 Secrets 配置 `NUGET_API_KEY`）
+1. **GitHub Packages**（使用 `GITHUB_TOKEN`）
+2. **nuget.org**（使用 [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) OIDC，**无需**长期 `NUGET_API_KEY`）
+
+### nuget.org Trusted Publishing 一次性配置
+
+在 [nuget.org → Trusted Publishing](https://www.nuget.org/manage/trustedpublishing) 创建策略：
+
+| 字段 | 值 |
+|---|---|
+| Policy Name | `biotrace_github`（任意易识别名称） |
+| Package Owner | 你的 NuGet 用户名（如 `a1mu`） |
+| Repository Owner | `BioTrace-1123` |
+| Repository | `BioTrace.KingDee.Abp` |
+| Workflow File | `release.yml` |
+| Environment | 留空 |
+
+在 GitHub 仓库 **Settings → Secrets and variables → Actions** 添加：
+
+| Secret | 值 |
+|---|---|
+| `NUGET_USER` | NuGet **用户名**（个人资料名，不是邮箱），如 `a1mu` |
+
+workflow 通过 `NuGet/login@v1` 用 OIDC 换取短期 Key 后推送到 nuget.org。若登录失败，检查 Trusted Publishing 策略是否与仓库、workflow 文件名完全一致。
 
 消费方引用 GitHub Packages 时在 `nuget.config` 添加源：
 
@@ -89,6 +110,8 @@ dotnet build BioTrace.KingDee.Abp.slnx -c Release
 
 ## 发布前检查清单
 
+- [ ] nuget.org Trusted Publishing 策略已创建（Repository / Workflow 与上表一致）
+- [ ] GitHub Secret `NUGET_USER` 已配置
 - [ ] `release/*` 或 `hotfix/*` 已更新 `common.props` 版本
 - [ ] CI 通过（`build-and-test`、`integration-tests`）
 - [ ] PR 已合并到 `main`
