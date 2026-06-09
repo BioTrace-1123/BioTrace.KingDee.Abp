@@ -140,8 +140,6 @@ public class AbpHttpApiHostModule : AbpModule
             options.ConnectionStrings["AbpIdentity"] = abpConnectionString;
             options.ConnectionStrings["AbpPermissionManagement"] = abpConnectionString;
             options.ConnectionStrings["AbpOpenIddict"] = abpConnectionString;
-            options.ConnectionStrings[KingDeeAbpDbProperties.ConnectionStringName] =
-                configuration.GetConnectionString(KingDeeAbpDbProperties.ConnectionStringName)!;
         });
 
         ConfigureAuthentication(context);
