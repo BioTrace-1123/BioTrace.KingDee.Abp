@@ -1,0 +1,63 @@
+name: Release NuGet
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate tag and align version
+        run: ./scripts/validate-release-tag.sh "${GITHUB_REF_NAME}"
+
+      - name: Restore
+        run: dotnet restore BioTrace.KingDee.Abp.slnx
+
+      - name: Build
+        run: dotnet build BioTrace.KingDee.Abp.slnx -c Release --no-restore
+
+      - name: Unit tests
+        run: dotnet test BioTrace.KingDee.Abp.slnx -c Release --no-build --filter "Category!=Integration&Category!=Smoke"
+
+      - name: Pack
+        run: ./scripts/pack-nuget.sh -c Release -o ./artifacts
+
+      - name: Publish to GitHub Packages
+        run: |
+          dotnet nuget push ./artifacts/*.nupkg \
+            --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
+            --api-key "${{ secrets.GITHUB_TOKEN }}" \
+            --skip-duplicate
+          dotnet nuget push ./artifacts/*.snupkg \
+            --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
+            --api-key "${{ secrets.GITHUB_TOKEN }}" \
+            --skip-duplicate
+
+      - name: Publish to nuget.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "${NUGET_API_KEY:-}" ]; then
+            echo "NUGET_API_KEY not configured, skipping nuget.org."
+            exit 0
+          fi
+          dotnet nuget push ./artifacts/*.nupkg \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate
+          dotnet nuget push ./artifacts/*.snupkg \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate
