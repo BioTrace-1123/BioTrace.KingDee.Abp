@@ -46,11 +46,5 @@ public class KingDeeAbpOptions
 
     /// <summary>是否记录响应调试日志</summary>
     public bool EnableResponseLogging { get; set; }
-
-    /// <summary>本模块审计/同步日志库连接名</summary>
-    public string ConnectionStringName { get; set; } = KingDeeAbpDbProperties.ConnectionStringName;
-
-    /// <summary>是否在启动时迁移 KingDee 模块数据库</summary>
-    public bool RunMigrations { get; set; } = true;
 }
 

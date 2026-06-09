@@ -14,7 +14,7 @@ public class AbpEntityFrameworkCoreModule : AbpModule
     {
         context.Services.AddAbpDbContext<AbpDbContext>(options =>
         {
-            options.AddDefaultRepositories<IAbpDbContext>(includeAllEntities: true);
+            options.AddDefaultRepositories();
         });
     }
 }

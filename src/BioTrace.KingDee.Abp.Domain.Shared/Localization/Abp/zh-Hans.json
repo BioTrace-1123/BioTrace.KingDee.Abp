@@ -3,7 +3,6 @@
   "texts": {
     "MyAccount": "我的账户",
     "SamplePageMessage": "Abp 模块的示例页面",
-    "Abp:KingDeeConnectionStringNotConfigured": "未配置连接字符串 '{ConnectionStringName}'，请在 appsettings 的 ConnectionStrings 中添加。",
     "Abp:KingDeeServerUrlNotConfigured": "未配置金蝶服务地址，请在 appsettings 中设置 KingDee:ServerUrl。",
     "Abp:KingDeeAuthenticationFailed": "金蝶 K/3 Cloud 认证失败。",
     "Abp:KingDeeApiCallFailed": "金蝶 API 调用失败：{ServicePath}。",
