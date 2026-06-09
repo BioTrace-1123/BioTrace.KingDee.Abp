@@ -1,0 +1,9 @@
+<Project>
+  <!-- host / test 项目不参与 NuGet 打包；仅 src/ 下模块层发布 -->
+  <PropertyGroup>
+    <_IsHostOrTest>false</_IsHostOrTest>
+    <_IsHostOrTest Condition="$(MSBuildProjectDirectory.Contains('host'))">true</_IsHostOrTest>
+    <_IsHostOrTest Condition="$(MSBuildProjectDirectory.Contains('test'))">true</_IsHostOrTest>
+    <IsPackable Condition="'$(_IsHostOrTest)' == 'true'">false</IsPackable>
+  </PropertyGroup>
+</Project>
