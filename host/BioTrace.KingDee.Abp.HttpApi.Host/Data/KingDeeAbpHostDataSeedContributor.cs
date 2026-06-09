@@ -49,13 +49,15 @@ public class KingDeeAbpHostDataSeedContributor : IDataSeedContributor, ITransien
         await SeedUserAsync("query", "query@localhost", "1q2w3E*", queryRole.Name);
         await SeedUserAsync("operator", "operator@localhost", "1q2w3E*", operatorRole.Name);
 
-        await GrantRolePermissionsAsync(adminRole.Name, AbpKingDeePermissions.Admin);
+        await GrantRolePermissionsAsync(adminRole.Name, AbpKingDeePermissions.GetAll());
         await GrantRolePermissionsAsync(queryRole.Name, AbpKingDeePermissions.Api.Query, AbpKingDeePermissions.Api.View);
         await GrantRolePermissionsAsync(operatorRole.Name,
             AbpKingDeePermissions.Api.Query,
             AbpKingDeePermissions.Api.View,
             AbpKingDeePermissions.Api.Save,
-            AbpKingDeePermissions.Api.Submit);
+            AbpKingDeePermissions.Api.BatchSave,
+            AbpKingDeePermissions.Api.Submit,
+            AbpKingDeePermissions.Api.Push);
 
         await uow.CompleteAsync();
     }
