@@ -85,6 +85,52 @@ public class KingDeeAbpPermissionBridgeIntegrationTests : IClassFixture<KingDeeA
         response.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
     }
 
+    [Fact]
+    public async Task T3_Query_user_should_be_forbidden_to_push()
+    {
+        await KingDeeAbpWebApplicationFactory.EnsurePostgresReadyAsync();
+
+        var client = _factory.CreateClient();
+        var tokenClient = new OpenIddictTokenClient(client);
+        var token = await tokenClient.RequestPasswordTokenAsync("query");
+
+        using var request = CreateAuthorizedRequest(
+            HttpMethod.Post,
+            "/api/abp/kingdee/dynamic-form/push",
+            token);
+        request.Content = JsonContent.Create(new KingDeeFormOperationInput
+        {
+            FormId = "SAL_SaleOrder",
+            Data = "{}"
+        });
+
+        var response = await client.SendAsync(request);
+        response.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+    }
+
+    [Fact]
+    public async Task T4_Query_user_should_be_forbidden_to_un_audit()
+    {
+        await KingDeeAbpWebApplicationFactory.EnsurePostgresReadyAsync();
+
+        var client = _factory.CreateClient();
+        var tokenClient = new OpenIddictTokenClient(client);
+        var token = await tokenClient.RequestPasswordTokenAsync("query");
+
+        using var request = CreateAuthorizedRequest(
+            HttpMethod.Post,
+            "/api/abp/kingdee/dynamic-form/un-audit",
+            token);
+        request.Content = JsonContent.Create(new KingDeeFormOperationInput
+        {
+            FormId = "SAL_SaleOrder",
+            Data = "{}"
+        });
+
+        var response = await client.SendAsync(request);
+        response.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+    }
+
     private static HttpRequestMessage CreateAuthorizedRequest(HttpMethod method, string path, string token)
     {
         var request = new HttpRequestMessage(method, path);
