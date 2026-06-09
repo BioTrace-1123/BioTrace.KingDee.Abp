@@ -26,7 +26,6 @@ public static class PostgresAvailability
         await connection.OpenAsync(cancellationToken);
 
         await EnsureDatabaseAsync(connection, "BioTrace_Abp_Test", cancellationToken);
-        await EnsureDatabaseAsync(connection, "BioTrace_KingDee_Test", cancellationToken);
     }
 
     private static async Task EnsureDatabaseAsync(
