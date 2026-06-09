@@ -135,11 +135,11 @@ public class AbpHttpApiHostModule : AbpModule
 
         Configure<AbpDbConnectionOptions>(options =>
         {
-            var abpConnectionString = configuration.GetConnectionString(AbpDbProperties.ConnectionStringName)!;
-            options.ConnectionStrings.Default = abpConnectionString;
-            options.ConnectionStrings["AbpIdentity"] = abpConnectionString;
-            options.ConnectionStrings["AbpPermissionManagement"] = abpConnectionString;
-            options.ConnectionStrings["AbpOpenIddict"] = abpConnectionString;
+            var defaultConnectionString = configuration.GetConnectionString(AbpDbProperties.ConnectionStringName)!;
+            options.ConnectionStrings.Default = defaultConnectionString;
+            options.ConnectionStrings["AbpIdentity"] = defaultConnectionString;
+            options.ConnectionStrings["AbpPermissionManagement"] = defaultConnectionString;
+            options.ConnectionStrings["AbpOpenIddict"] = defaultConnectionString;
         });
 
         ConfigureAuthentication(context);

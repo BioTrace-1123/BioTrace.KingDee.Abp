@@ -99,7 +99,7 @@ dotnet run --project host/BioTrace.KingDee.Abp.HttpApi.Host
 2. 按 **F5** 启动 **Launch HttpApi.Host (HTTPS)**
 3. 访问 `https://localhost:44390/swagger`
 
-容器内演示 Host 通过 `ConnectionStrings__Abp` 环境变量连接 Compose 中的 `postgres` 服务（Identity / OpenIddict / PermissionManagement）。
+容器内演示 Host 通过 `ConnectionStrings__Default` 环境变量连接 Compose 中的 `postgres` 服务（Identity / OpenIddict / PermissionManagement）。
 
 ## 开发命令
 

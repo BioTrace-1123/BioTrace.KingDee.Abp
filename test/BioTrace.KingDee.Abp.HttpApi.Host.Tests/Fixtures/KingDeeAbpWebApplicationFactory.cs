@@ -59,7 +59,7 @@ public class KingDeeAbpWebApplicationFactory : WebApplicationFactory<Program>
                 ["AuthServer:Authority"] = BaseUrl,
                 ["AuthServer:AllowPasswordGrantForIntegrationTests"] = "true",
                 ["AuthServer:SwaggerClientId"] = "BioTrace_KingDee_Abp_Swagger",
-                ["ConnectionStrings:Abp"] = $"{postgresBase};Database=BioTrace_Abp_Test",
+                ["ConnectionStrings:Default"] = $"{postgresBase};Database=BioTrace_Abp_Test",
                 ["KingDee:ServerUrl"] = "http://127.0.0.1/k3cloud/",
                 ["KingDee:AcctId"] = "test-acct-id",
                 ["KingDee:AppId"] = "test-app-id",
