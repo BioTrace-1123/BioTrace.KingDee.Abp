@@ -72,6 +72,21 @@ public class MyAppHttpApiHostModule : AbpModule { }
 |--------|------|
 | `AuthMode: ThirdPartyAuth` | 使用 `X-KDApi-*` 请求头（推荐） |
 | `AuthMode: ValidateUser` | 用户名密码登录，需配置 `Password` |
+| `AuthMode: LoginByAppSecret` | AppId/AppSecret 会话登录 |
+
+### 多租户 Setting（推荐）
+
+在宿主启用 ABP 多租户后，可为每个租户配置金蝶连接（键名见 `KingDeeSettingNames`）：
+
+| Setting | 说明 |
+|---------|------|
+| `KingDee.ServerUrl` | 租户金蝶站点（覆盖全局） |
+| `KingDee.AcctId` | 账套 ID |
+| `KingDee.AuthMode` | `ThirdPartyAuth` / `ValidateUser` / `LoginByAppSecret` |
+| `KingDee.AppId` / `KingDee.AppSecret` | 第三方认证 |
+| `KingDee.UserName` / `KingDee.Password` | 用户认证 |
+
+`IKingDeeApiClientFactory` 按 `ICurrentTenant` 解析连接；未配置租户 Setting 时回退 `appsettings` 全局 `KingDee` 节。
 
 ## 权限
 
@@ -84,11 +99,16 @@ public class MyAppHttpApiHostModule : AbpModule { }
 | `Abp.KingDee.Api.Save` | 保存 |
 | `Abp.KingDee.Api.Submit` | 提交 |
 | `Abp.KingDee.Api.Audit` | 审核 |
-| `Abp.KingDee.Api.Invoke` | 自定义 API |
+| `Abp.KingDee.Api.Push` / `.UnAudit` / `.Delete` / `.BatchSave` | 下推 / 反审核 / 删除 / 批量保存 |
+| `Abp.KingDee.Forms.SalesOrder.*` 等 | 单据域服务细粒度权限 |
 
 ```csharp
 await _permissionManager.SetForRoleAsync("admin", AbpKingDeePermissions.Admin, true);
 ```
+
+## 单据域服务
+
+注入 `IKingDeeSalesOrderAppService`、`IKingDeePurchaseOrderAppService` 等（见 `KingDee/Forms`），内部通过 `IKingDeeApiClientFactory` 调用金蝶并解析 `KingDeeSaveResponseParser` 等响应结构。
 
 ## HTTP API
 
@@ -96,9 +116,21 @@ await _permissionManager.SetForRoleAsync("admin", AbpKingDeePermissions.Admin, t
 |------|------|
 | `POST /api/abp/kingdee/dynamic-form/execute-bill-query` | 单据查询 |
 | `POST /api/abp/kingdee/dynamic-form/save` | 保存 |
+| `POST /api/abp/kingdee/dynamic-form/batch-save` | 批量保存 |
 | `POST /api/abp/kingdee/dynamic-form/submit` | 提交 |
 | `POST /api/abp/kingdee/dynamic-form/audit` | 审核 |
+| `POST /api/abp/kingdee/dynamic-form/un-audit` | 反审核 |
+| `POST /api/abp/kingdee/dynamic-form/push` | 下推 |
 | `POST /api/abp/kingdee/dynamic-form/invoke` | 自定义调用 |
+
+## 冒烟测试
+
+```bash
+export KINGDEE_SERVER_URL=https://your-server/k3cloud/
+export KINGDEE_ACCT_ID=your-acct
+export KINGDEE_APP_ID=... KINGDEE_APP_SECRET=...
+./scripts/test-smoke.sh
+```
 
 ## 常见问题
 

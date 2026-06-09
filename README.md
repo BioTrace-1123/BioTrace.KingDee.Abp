@@ -76,7 +76,12 @@ test/
 | `SaveAsync` | `DynamicFormService.Save` | `Abp.KingDee.Api.Save` |
 | `SubmitAsync` | `DynamicFormService.Submit` | `Abp.KingDee.Api.Submit` |
 | `AuditAsync` | `DynamicFormService.Audit` | `Abp.KingDee.Api.Audit` |
+| `UnAuditAsync` / `DeleteAsync` / `BatchSaveAsync` / `PushAsync` | 对应 kdsvc | 同名 `Abp.KingDee.Api.*` 权限 |
 | `InvokeAsync` | 自定义 `.common.kdsvc` 路径 | `Abp.KingDee.Api.Invoke` |
+
+单据域服务（`IKingDeeSalesOrderAppService` 等 7 个）提供强类型 Save/Submit/Push，详见 `Application.Contracts/KingDee/Forms/`。
+
+多租户金蝶凭据通过 ABP **Setting Management**（`KingDee.ServerUrl` 等）按租户覆盖全局 `KingDee` 配置节。
 
 HTTP 路由前缀：`/api/abp/kingdee/dynamic-form/*`
 
@@ -103,7 +108,9 @@ dotnet run --project host/BioTrace.KingDee.Abp.HttpApi.Host
 ```bash
 dotnet restore BioTrace.KingDee.Abp.slnx
 dotnet build BioTrace.KingDee.Abp.slnx
-dotnet test BioTrace.KingDee.Abp.slnx --filter "Category!=Integration"
+dotnet test BioTrace.KingDee.Abp.slnx --filter "Category!=Integration&Category!=Smoke"
+./scripts/test-integration.sh
+./scripts/test-smoke.sh   # 需配置 KINGDEE_SERVER_URL 等环境变量
 ```
 
 ## 许可证
