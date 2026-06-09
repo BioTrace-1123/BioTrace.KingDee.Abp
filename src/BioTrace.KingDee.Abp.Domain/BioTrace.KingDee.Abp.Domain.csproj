@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="Volo.Abp.Ddd.Domain" Version="10.4.0"/>
+    <PackageReference Include="Volo.Abp.Settings" Version="10.4.0"/>
     <ProjectReference Include="..\BioTrace.KingDee.Abp.Domain.Shared\BioTrace.KingDee.Abp.Domain.Shared.csproj" />
   </ItemGroup>
 

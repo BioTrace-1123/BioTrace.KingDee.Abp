@@ -29,8 +29,23 @@ public class KingDeeAbpOptions
     /// <summary>HTTP 代理地址（可选）</summary>
     public string? ProxyUrl { get; set; }
 
-    /// <summary>会话刷新间隔（分钟）</summary>
+    /// <summary>会话刷新间隔（分钟，ValidateUser 模式）</summary>
     public int SessionRefreshMinutes { get; set; } = 30;
+
+    /// <summary>会话滑动过期（分钟）</summary>
+    public int SessionSlidingMinutes { get; set; } = 10;
+
+    /// <summary>会话绝对过期（分钟）</summary>
+    public int SessionAbsoluteMinutes { get; set; } = 30;
+
+    /// <summary>HTTP 请求超时（秒）</summary>
+    public int TimeoutSeconds { get; set; } = 300;
+
+    /// <summary>是否记录请求调试日志</summary>
+    public bool EnableRequestLogging { get; set; }
+
+    /// <summary>是否记录响应调试日志</summary>
+    public bool EnableResponseLogging { get; set; }
 
     /// <summary>本模块审计/同步日志库连接名</summary>
     public string ConnectionStringName { get; set; } = KingDeeAbpDbProperties.ConnectionStringName;
@@ -39,11 +54,3 @@ public class KingDeeAbpOptions
     public bool RunMigrations { get; set; } = true;
 }
 
-public enum KingDeeAuthMode
-{
-    /// <summary>用户名密码登录（传统模式）</summary>
-    ValidateUser,
-
-    /// <summary>第三方授权（X-KDApi-* 请求头，推荐）</summary>
-    ThirdPartyAuth
-}
