@@ -1,0 +1,21 @@
+{
+  "culture": "en",
+  "texts": {
+    "MyAccount": "My account",
+    "SamplePageMessage": "A sample page for the Abp module",
+    "Abp:KingDeeConnectionStringNotConfigured": "Connection string '{ConnectionStringName}' is not configured. Add it under ConnectionStrings in appsettings.",
+    "Abp:KingDeeServerUrlNotConfigured": "KingDee ServerUrl is not configured. Add KingDee:ServerUrl in appsettings.",
+    "Abp:KingDeeAuthenticationFailed": "Failed to authenticate with KingDee K/3 Cloud.",
+    "Abp:KingDeeApiCallFailed": "KingDee API call failed for '{ServicePath}'.",
+    "Permission:Abp": "Abp",
+    "Permission:Abp.KingDee": "KingDee Integration",
+    "Permission:Abp.KingDee.Admin": "KingDee administrator (all API permissions)",
+    "Permission:Abp.KingDee.Api": "KingDee API",
+    "Permission:Abp.KingDee.Api.Query": "Query bills",
+    "Permission:Abp.KingDee.Api.View": "View bills",
+    "Permission:Abp.KingDee.Api.Save": "Save bills",
+    "Permission:Abp.KingDee.Api.Submit": "Submit bills",
+    "Permission:Abp.KingDee.Api.Audit": "Audit bills",
+    "Permission:Abp.KingDee.Api.Invoke": "Invoke custom KingDee API"
+  }
+}

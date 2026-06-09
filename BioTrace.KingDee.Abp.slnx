@@ -1,0 +1,30 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+
+    <Folder Name="/src/">
+        <Project Path="src/BioTrace.KingDee.Abp.Domain.Shared/BioTrace.KingDee.Abp.Domain.Shared.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.Domain/BioTrace.KingDee.Abp.Domain.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.Application.Contracts/BioTrace.KingDee.Abp.Application.Contracts.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.Application/BioTrace.KingDee.Abp.Application.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.EntityFrameworkCore/BioTrace.KingDee.Abp.EntityFrameworkCore.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.AspNetCore/BioTrace.KingDee.Abp.AspNetCore.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.HttpApi/BioTrace.KingDee.Abp.HttpApi.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.HttpApi.Client/BioTrace.KingDee.Abp.HttpApi.Client.csproj" />
+        <Project Path="src/BioTrace.KingDee.Abp.Installer/BioTrace.KingDee.Abp.Installer.csproj" />
+    </Folder>
+    
+    <Folder Name="/test/">
+        <Project Path="test/BioTrace.KingDee.Abp.TestBase/BioTrace.KingDee.Abp.TestBase.csproj" />
+        <Project Path="test/BioTrace.KingDee.Abp.EntityFrameworkCore.Tests/BioTrace.KingDee.Abp.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/BioTrace.KingDee.Abp.Domain.Tests/BioTrace.KingDee.Abp.Domain.Tests.csproj" />
+        <Project Path="test/BioTrace.KingDee.Abp.Application.Tests/BioTrace.KingDee.Abp.Application.Tests.csproj" />
+        <Project Path="test/BioTrace.KingDee.Abp.AspNetCore.Tests/BioTrace.KingDee.Abp.AspNetCore.Tests.csproj" />
+        <Project Path="test/BioTrace.KingDee.Abp.HttpApi.Host.Tests/BioTrace.KingDee.Abp.HttpApi.Host.Tests.csproj" />
+    </Folder>
+
+    <Folder Name="/host/">
+        <Project Path="host/BioTrace.KingDee.Abp.HttpApi.Host/BioTrace.KingDee.Abp.HttpApi.Host.csproj" />
+    </Folder>
+</Solution>

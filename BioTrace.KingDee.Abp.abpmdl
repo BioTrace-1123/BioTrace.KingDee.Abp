@@ -1,0 +1,58 @@
+{
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "BioTrace.KingDee.Abp.Domain": {
+      "path": "src/BioTrace.KingDee.Abp.Domain/BioTrace.KingDee.Abp.Domain.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.Application.Contracts": {
+      "path": "src/BioTrace.KingDee.Abp.Application.Contracts/BioTrace.KingDee.Abp.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.Application": {
+      "path": "src/BioTrace.KingDee.Abp.Application/BioTrace.KingDee.Abp.Application.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.EntityFrameworkCore": {
+      "path": "src/BioTrace.KingDee.Abp.EntityFrameworkCore/BioTrace.KingDee.Abp.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.HttpApi": {
+      "path": "src/BioTrace.KingDee.Abp.HttpApi/BioTrace.KingDee.Abp.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.HttpApi.Client": {
+      "path": "src/BioTrace.KingDee.Abp.HttpApi.Client/BioTrace.KingDee.Abp.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.TestBase": {
+      "path": "test/BioTrace.KingDee.Abp.TestBase/BioTrace.KingDee.Abp.TestBase.abppkg",
+      "folder": "test"
+    },
+    "BioTrace.KingDee.Abp.EntityFrameworkCore.Tests": {
+      "path": "test/BioTrace.KingDee.Abp.EntityFrameworkCore.Tests/BioTrace.KingDee.Abp.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "BioTrace.KingDee.Abp.Domain.Tests": {
+      "path": "test/BioTrace.KingDee.Abp.Domain.Tests/BioTrace.KingDee.Abp.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "BioTrace.KingDee.Abp.Application.Tests": {
+      "path": "test/BioTrace.KingDee.Abp.Application.Tests/BioTrace.KingDee.Abp.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "BioTrace.KingDee.Abp.Domain.Shared": {
+      "path": "src/BioTrace.KingDee.Abp.Domain.Shared/BioTrace.KingDee.Abp.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "BioTrace.KingDee.Abp.Installer": {
+       "path": "src/BioTrace.KingDee.Abp.Installer/BioTrace.KingDee.Abp.Installer.abppkg",
+       "folder": "src"
+    }
+  }
+}
