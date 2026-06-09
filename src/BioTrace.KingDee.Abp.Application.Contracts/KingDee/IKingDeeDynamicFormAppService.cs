@@ -14,5 +14,13 @@ public interface IKingDeeDynamicFormAppService : IApplicationService
 
     Task<string> AuditAsync(KingDeeFormOperationInput input);
 
+    Task<string> UnAuditAsync(KingDeeFormOperationInput input);
+
+    Task<string> DeleteAsync(KingDeeFormOperationInput input);
+
+    Task<string> BatchSaveAsync(KingDeeFormOperationInput input);
+
+    Task<string> PushAsync(KingDeeFormOperationInput input);
+
     Task<string> InvokeAsync(KingDeeInvokeInput input);
 }

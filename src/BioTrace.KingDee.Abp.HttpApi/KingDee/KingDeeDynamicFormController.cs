@@ -36,6 +36,22 @@ public class KingDeeDynamicFormController : AbpController, IKingDeeDynamicFormAp
     public Task<string> AuditAsync(KingDeeFormOperationInput input)
         => _appService.AuditAsync(input);
 
+    [HttpPost("un-audit")]
+    public Task<string> UnAuditAsync(KingDeeFormOperationInput input)
+        => _appService.UnAuditAsync(input);
+
+    [HttpPost("delete")]
+    public Task<string> DeleteAsync(KingDeeFormOperationInput input)
+        => _appService.DeleteAsync(input);
+
+    [HttpPost("batch-save")]
+    public Task<string> BatchSaveAsync(KingDeeFormOperationInput input)
+        => _appService.BatchSaveAsync(input);
+
+    [HttpPost("push")]
+    public Task<string> PushAsync(KingDeeFormOperationInput input)
+        => _appService.PushAsync(input);
+
     [HttpPost("invoke")]
     public Task<string> InvokeAsync(KingDeeInvokeInput input)
         => _appService.InvokeAsync(input);
