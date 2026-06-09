@@ -21,17 +21,22 @@ public class KingDeeAbpAspNetCoreModule : AbpModule
         var kingDeeOptions = context.Services.ExecutePreConfiguredActions<KingDeeAbpOptions>();
         ValidateKingDeeOptions(kingDeeOptions);
 
-        context.Services.AddHttpClient(KingDeeHttpClientNames.ApiClient, client =>
+        context.Services.AddMemoryCache();
+
+        context.Services.AddHttpClient("KingDee.Api", client =>
         {
-            if (!string.IsNullOrWhiteSpace(kingDeeOptions.ServerUrl))
-            {
-                client.BaseAddress = new Uri(kingDeeOptions.ServerUrl);
-            }
-
-            client.Timeout = TimeSpan.FromMinutes(2);
+            ConfigureHttpClient(client, kingDeeOptions);
         });
+    }
 
-        context.Services.AddTransient<IKingDeeApiClient, KingDeeApiClient>();
+    protected virtual void ConfigureHttpClient(HttpClient client, KingDeeAbpOptions options)
+    {
+        if (!string.IsNullOrWhiteSpace(options.ServerUrl))
+        {
+            client.BaseAddress = new Uri(options.ServerUrl);
+        }
+
+        client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
     }
 
     protected virtual void ValidateKingDeeOptions(KingDeeAbpOptions options)
@@ -55,10 +60,11 @@ public class KingDeeAbpAspNetCoreModule : AbpModule
                     .WithData("Reason", "AppId and AppSecret are required for ThirdPartyAuth.");
             }
         }
-        else if (string.IsNullOrWhiteSpace(options.UserName) || string.IsNullOrWhiteSpace(options.Password))
+        else if (string.IsNullOrWhiteSpace(options.UserName) ||
+                 (options.AuthMode == KingDeeAuthMode.ValidateUser && string.IsNullOrWhiteSpace(options.Password)))
         {
             throw new BusinessException(AbpErrorCodes.KingDeeAuthenticationFailed)
-                .WithData("Reason", "UserName and Password are required for ValidateUser.");
+                .WithData("Reason", "UserName and Password are required for session auth modes.");
         }
     }
 }
