@@ -43,8 +43,10 @@ git checkout -b release/1.2.0
 git push -u origin release/1.2.0
 ```
 
-1. 向 **`main`** 提 PR，合并后打 tag：`git tag -a v1.2.0 -m "Release 1.2.0"`
+1. 向 **`main`** 提 PR，合并后打 tag：`git tag -a v1.2.0 -m "Release 1.2.0"` 并 `git push origin v1.2.0`
 2. 将同一 `release/*` 合并回 **`develop`**（或提 PR 到 `develop`），保持两分支一致
+
+推送 `v*` tag 会触发 [NuGet 发布](docs/nuget-release.md)（`.github/workflows/release.yml`）。发布前请在 `release/*` 分支更新 `common.props` 中的 `<Version>`，与 tag 一致（去掉 `v` 前缀）。
 
 ## 紧急修复（热修复）
 
