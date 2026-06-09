@@ -17,7 +17,7 @@ src/
   BioTrace.KingDee.Abp.Domain
   BioTrace.KingDee.Abp.Application.Contracts   # IKingDeeDynamicFormAppService、权限定义
   BioTrace.KingDee.Abp.Application             # KingDeeDynamicFormAppService
-  BioTrace.KingDee.Abp.EntityFrameworkCore     # ABP 业务 DbContext（连接名 Abp）
+  BioTrace.KingDee.Abp.EntityFrameworkCore     # 可选：模块实体 DbContext 占位（演示 Host 用）
   BioTrace.KingDee.Abp.AspNetCore              # KingDeeApiClient、HttpClient 注册
   BioTrace.KingDee.Abp.HttpApi                 # REST API 控制器
   BioTrace.KingDee.Abp.HttpApi.Client
@@ -36,14 +36,10 @@ test/
    [DependsOn(typeof(KingDeeAbpAspNetCoreModule), typeof(AbpHttpApiModule))]
    ```
 
-2. 在 `appsettings.json` 中配置金蝶 API 与数据库：
+2. 在 `appsettings.json` 中配置金蝶 API（模块通过 HTTP 访问金蝶，**不需要**单独的 `ConnectionStrings:KingDee`）：
 
    ```json
    {
-     "ConnectionStrings": {
-       "Abp": "Host=...;Database=your_abp_db;...",
-       "KingDee": "Host=...;Database=your_kingdee_db;..."
-     },
      "KingDee": {
        "ServerUrl": "https://your-kingdee-server/k3cloud/",
        "AcctId": "your-acct-id",
@@ -56,7 +52,9 @@ test/
    }
    ```
 
-3. 配置 ABP 权限（`Abp.KingDee.*`）并分配给角色。
+   消费方使用自己的 `ConnectionStrings:Default`（或项目约定名称）存放 Identity、Permission 等业务数据；详见 [docs/nuget-consumer-guide.md](docs/nuget-consumer-guide.md)。
+
+3. 在宿主 `IDataSeedContributor` 中为角色授予 `Abp.KingDee.*` 权限（模块仅声明权限，不创建用户/角色）。
 
 ### 认证模式
 
@@ -101,7 +99,7 @@ dotnet run --project host/BioTrace.KingDee.Abp.HttpApi.Host
 2. 按 **F5** 启动 **Launch HttpApi.Host (HTTPS)**
 3. 访问 `https://localhost:44390/swagger`
 
-容器内数据库通过 `ConnectionStrings__Abp` / `ConnectionStrings__KingDee` 环境变量连接 Compose 中的 `postgres` 服务。
+容器内演示 Host 通过 `ConnectionStrings__Abp` 环境变量连接 Compose 中的 `postgres` 服务（Identity / OpenIddict / PermissionManagement）。
 
 ## 开发命令
 
